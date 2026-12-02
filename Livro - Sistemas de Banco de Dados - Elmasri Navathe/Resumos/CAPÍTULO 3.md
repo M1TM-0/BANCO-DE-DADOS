@@ -1,6 +1,6 @@
 # Capítulo 3 — Modelagem de Dados Usando o Modelo Entidade-Relacionamento (ER)
 
-### Papel dos modelos conceituais no projeto de BD (Seção 3.1)
+### Papel dos modelos conceituais no projeto de BD
 - **Aplicação de banco de dados**: um banco de dados específico + os programas associados que implementam suas consultas e atualizações (interfaces gráficas/GUIs, formulários, menus, apps móveis).
 - Fases do processo de projeto (Figura 3.1), a partir do **Minimundo**:
   1. **Levantamento e análise de requisitos** → gera **requisitos funcionais** e **requisitos de dados**.
@@ -14,13 +14,13 @@
 - O **modelo ER** é um modelo de dados conceitual de alto nível popular.
 - **UML (Unified Modeling Language)**: metodologia de modelagem de objeto cada vez mais popular; seus **diagramas de classe** são semelhantes aos diagramas ER (uma **classe** é semelhante a um **tipo de entidade**); especificam também **operações**, o que o ER não faz.
 
-### Exemplo de aplicação: banco de dados EMPRESA (Seção 3.2) — decorar os requisitos
+### Exemplo de aplicação: banco de dados EMPRESA— decorar os requisitos
 - Empresa organizada em **departamentos**: nome exclusivo, número exclusivo, um funcionário que o gerencia (registra-se a **data de início** da gerência), pode ter **várias localizações**.
 - Departamento controla vários **projetos**: nome exclusivo, número exclusivo, localização.
 - BD armazena de cada **funcionário**: nome, **Cpf**, endereço, salário, sexo, data de nascimento. Funcionário é designado a **um** departamento, mas pode trabalhar em **vários projetos** (não necessariamente do mesmo departamento) — registra-se o número de **horas por semana** em cada projeto e o **supervisor direto** (outro funcionário).
 - BD registra os **dependentes** de cada funcionário: nome, sexo, data de nascimento, parentesco.
 
-### Entidades e atributos (Seção 3.3.1)
+### Entidades e atributos 
 - **Entidade**: conceito básico do modelo ER — uma coisa/objeto do mundo real com existência **independente**. Pode ter existência **física** (pessoa, carro, casa, funcionário) ou **conceitual** (empresa, cargo, curso).
 - **Atributos**: propriedades específicas que descrevem uma entidade (ex.: FUNCIONARIO → nome, idade, endereço, salário, cargo). Uma entidade em particular tem um **valor** para cada atributo.
 - Três classificações de atributo (podem se combinar): **simples vs. composto**, **valor único vs. multivalorado**, **armazenado vs. derivado**.
@@ -49,7 +49,7 @@
 - Notação: parênteses `( )` agrupam componentes de um atributo composto; chaves `{ }` indicam atributos multivalorados.
 - Exemplo (Figura 3.5): `{Endereco_telefone( {Telefone(Codigo_area,Numero_telefone)}, Endereco(Logradouro(Numero,Rua,Numero_apartamento),Cidade,Estado,Cep) )}`.
 
-### Tipos de entidade, conjuntos de entidade, chaves e conjuntos de valores (Seção 3.3.2)
+### Tipos de entidade, conjuntos de entidade, chaves e conjuntos de valores 
 - **Tipo de entidade**: define uma coleção (conjunto) de entidades que têm os **mesmos atributos**. Descrito por nome + atributos.
 - **Conjunto de entidades** (ou coleção, ou **extensão**): a coleção de todas as entidades de um tipo de entidade em um dado momento. Tipo de entidade e conjunto de entidades costumam ser referenciados pelo mesmo nome, embora sejam conceitos distintos (nos modelos de objeto/objeto-relacional recebem nomes separados).
 
@@ -69,7 +69,7 @@
 - Para um atributo **composto** `A`, o conjunto de valores é o conjunto de potência do produto cartesiano `P(V₁) × P(V₂) × ... × P(Vₙ)` dos conjuntos de valores dos componentes simples: `V = P(P(V₁) × P(V₂) × ... × P(Vₙ))`.
 - O conjunto de valores oferece **todos** os valores possíveis; só um pequeno número deles existe de fato no BD em determinado momento (os que correspondem ao minimundo atual).
 
-**Projeto conceitual inicial do BD EMPRESA (Seção 3.3.3)**
+**Projeto conceitual inicial do BD EMPRESA **
 - 4 tipos de entidade identificados (um por item da especificação, Figura 3.8):
   1. **DEPARTAMENTO**: `Nome`, `Numero` (ambos chave, separados), `Localizacoes` (multivalorado), `Gerente`, `Data_inicio_gerente`.
   2. **PROJETO**: `Nome`, `Numero`, `Localizacao`, `Departamento_gerenciador`.
@@ -77,21 +77,21 @@
   4. **DEPENDENTE**: `Nome_dependente`, `Sexo`, `Data_nascimento`, `Parentesco`, `Funcionario`.
 - Atenção: `Gerente`, `Departamento_gerenciador`, `Departamento`, `Supervisor`, `Trabalha_em` e `Funcionario` são, na verdade, **relacionamentos disfarçados de atributo** — serão refinados nas Seções 3.4/3.6.
 
-### Relacionamentos, grau, papéis e relacionamentos recursivos (Seção 3.4)
+### Relacionamentos, grau, papéis e relacionamentos recursivos 
 - **Tipo de relacionamento R** entre `n` tipos de entidade define um conjunto de associações (**conjunto de relacionamentos**) entre entidades desses tipos.
 - Definição matemática: `R` é um conjunto de **instâncias de relacionamento** `rᵢ`, onde cada `rᵢ` associa `n` entidades individuais `(e₁, e₂, ..., eₙ)`, sendo cada `eⱼ` membro do conjunto de entidades `Eⱼ`. Um conjunto de relacionamentos é, portanto, uma relação matemática sobre `E₁ × E₂ × ... × Eₙ` (ou um subconjunto do produto cartesiano).
 - Cada tipo de entidade `Eⱼ` é dito **participar** no tipo de relacionamento `R`; cada entidade individual **participa** na instância de relacionamento.
 - Informalmente, cada instância `rᵢ` é uma associação de entidades que representa o fato de que elas estão relacionadas de alguma forma no minimundo — inclui exatamente **uma** entidade de cada tipo participante.
 - Notação: relacionamentos = **losangos** conectados por linhas retas às caixas retangulares dos tipos de entidade participantes; o nome do relacionamento fica dentro do losango.
 
-**Grau de um tipo de relacionamento (Seção 3.4.2)**
+**Grau de um tipo de relacionamento **
 - **Grau**: número de tipos de entidade participantes. Grau 2 = **binário**; grau 3 = **ternário** (ex.: FORNECE entre FORNECEDOR, PROJETO e PEÇA). Relacionamentos podem ter qualquer grau, mas os **binários** são os mais comuns; os de grau maior tendem a ser mais complexos (ver Seção 3.9).
 - **Relacionamentos como atributos**: um relacionamento binário pode ser pensado em termos de atributo, sempre com **duas opções/pontos de vista** — ex.: atributo `Departamento` em FUNCIONARIO (referência a DEPARTAMENTO) **ou** atributo multivalorado `Funcionarios` em DEPARTAMENTO (conjunto de potência de FUNCIONARIO). Qualquer um dos dois pode representar o relacionamento — mas não os dois ao mesmo tempo (geraria redundância, salvo se controlada). Essa ideia fundamenta os **modelos de dados funcionais**; em BDs de objeto, relacionamentos podem virar atributos de referência (unidirecionais ou como inversos); em BDs relacionais, **chaves estrangeiras** são um tipo de atributo de referência usado para representar relacionamentos. Se os dois atributos inversos forem representados, ficam restritos a serem o inverso um do outro.
 - **Nomes de papel**: o papel que cada entidade participante desempenha em uma instância de relacionamento; ajudam a explicar o significado do relacionamento (ex.: em TRABALHA_PARA, FUNCIONARIO desempenha o papel de *trabalhador*, DEPARTAMENTO o de *empregador*).
 - Nomes de papel **não são tecnicamente necessários** quando todos os tipos de entidade participantes são distintos (o próprio nome do tipo de entidade já serve de nome de papel).
 - Quando o **mesmo** tipo de entidade participa **mais de uma vez** em papéis diferentes → **relacionamento recursivo (autorrelacionado)**, e o nome do papel se torna **essencial**. Ex.: SUPERVISIONA relaciona FUNCIONARIO a FUNCIONARIO — participa como *supervisor* (ou chefe) e como *supervisionado* (ou subordinado). Na notação de instâncias, linhas marcadas '1' = papel de supervisor; '2' = papel de supervisionado.
 
-**Restrições sobre relacionamentos binários (Seção 3.4.3)**
+**Restrições sobre relacionamentos binários **
 - Dois tipos principais de restrição estrutural: **razão de cardinalidade** e **participação**.
 - **Razão de cardinalidade**: especifica o número **máximo** de instâncias de relacionamento em que uma entidade pode participar. Valores possíveis para binários: **1:1, 1:N, N:1, M:N**.
   - Ex.: TRABALHA_PARA é 1:N (DEPARTAMENTO:FUNCIONARIO) — um departamento tem qualquer número de funcionários (N), mas um funcionário trabalha para no máximo um departamento.
@@ -104,7 +104,7 @@
   - Razão de cardinalidade + restrição de participação = **restrições estruturais** de um tipo de relacionamento.
   - Notação: participação total = **linha dupla**; participação parcial = **linha simples**. (Podemos especificar nenhum mínimo — parcial — ou mínimo de um — total; a notação (min,max) permite valores mínimos específicos, Seção 3.7.4.)
 
-**Atributos dos tipos de relacionamento (Seção 3.4.4)**
+**Atributos dos tipos de relacionamento **
 - Tipos de relacionamento também podem ter atributos, como os tipos de entidade. Ex.: `Horas` em TRABALHA_EM; `Data_inicio` em GERENCIA.
 - Em relacionamentos **1:1 ou 1:N**, um atributo de relacionamento pode ser **migrado** para um dos tipos de entidade participantes:
   - Em 1:1: pode ir para **qualquer um** dos dois lados (cada entidade participa no máx. de uma instância).
@@ -112,7 +112,7 @@
   - Decisão de onde colocar é **subjetiva** do projetista.
 - Em relacionamentos **M:N**: o atributo é determinado pela **combinação** das entidades participantes (não por uma entidade isolada) — **precisa** ser especificado como atributo do relacionamento (não pode ser migrado). Ex.: `Horas` de TRABALHA_EM (M:N) é determinado pela combinação FUNCIONARIO-PROJETO.
 
-### Tipos de entidade fraca (Seção 3.5)
+### Tipos de entidade fraca
 - **Tipo de entidade fraca**: não possui atributo-chave próprio. **Tipo de entidade forte** (ou regular): possui atributo-chave.
 - Entidades fracas são identificadas por estarem relacionadas a entidades específicas de outro tipo, combinadas com um de seus valores de atributo.
 - O outro tipo = **tipo de entidade de identificação** (ou **proprietário**, também chamado **tipo de entidade pai** ou **dominante**).
@@ -125,7 +125,7 @@
 - Tipos de entidade fraca às vezes podem ser representados como **atributos complexos** (compostos/multivalorados) do proprietário — critério para escolher a representação de entidade fraca: quando ela participa **independentemente** de outros relacionamentos além do de identificação.
 - Pode haver **qualquer quantidade de níveis** de entidade fraca (um proprietário pode ele mesmo ser fraco), e uma entidade fraca pode ter **mais de um** tipo de entidade de identificação e um relacionamento de identificação de **grau maior que dois** (ver Seção 3.9).
 
-### Refinando o esquema EMPRESA (Seção 3.6) — os 6 relacionamentos finais
+### Refinando o esquema EMPRESA— os 6 relacionamentos finais
 Depois de identificar os "atributos disfarçados", eles viram os 6 tipos de relacionamento do esquema EMPRESA (decorar cardinalidade + participação de cada um):
 1. **GERENCIA** — 1:1, FUNCIONARIO×DEPARTAMENTO. Participação de FUNCIONARIO **parcial**; de DEPARTAMENTO **total** (departamento sempre tem gerente). Atributo: `Data_inicio`.
 2. **TRABALHA_PARA** — 1:N, DEPARTAMENTO×FUNCIONARIO. Ambas as participações **totais**.
@@ -135,7 +135,7 @@ Depois de identificar os "atributos disfarçados", eles viram os 6 tipos de rela
 6. **DEPENDEM_DE** — 1:N, FUNCIONARIO×DEPENDENTE; é também o **relacionamento de identificação** da entidade fraca DEPENDENTE. Participação de FUNCIONARIO **parcial**; de DEPENDENTE **total**.
 - Depois de definir os relacionamentos, **removem-se** dos tipos de entidade os atributos que foram refinados: `Gerente`/`Data_inicio_gerente` de DEPARTAMENTO; `Departamento_gerenciador` de PROJETO; `Departamento`/`Supervisor`/`Trabalha_em` de FUNCIONARIO; `Funcionario` de DEPENDENTE — regra geral: **minimizar redundância** no esquema conceitual (redundância desejada pode ser reintroduzida depois, no nível de armazenamento ou de visão de usuário).
 
-### Diagramas ER, notação e convenções de nomes (Seção 3.7)
+### Diagramas ER, notação e convenções de nomes
 **Resumo da notação (Figura 3.14 — decorar todos os símbolos!)**
 | Símbolo | Significado |
 |---|---|
@@ -156,20 +156,20 @@ Depois de identificar os "atributos disfarçados", eles viram os 6 tipos de rela
 - Atributos componentes de um atributo composto se conectam à **oval** do composto (não direto à entidade).
 - Diagramas ER dão ênfase à estrutura; não mostram operações (diferente da UML).
 
-**Nomeação de construções (Seção 3.7.2)**
+**Nomeação de construções**
 - Nomes de tipo de entidade em **singular** (o nome se aplica a cada entidade individual, não à coleção).
 - Convenção adotada: tipo de entidade e tipo de relacionamento em **MAIÚSCULAS**; atributo com só a inicial maiúscula; nomes de papel em **minúsculas**.
 - Regra prática: **substantivos** da narrativa de requisitos → tendem a virar nomes de **tipo de entidade**; **verbos** → tendem a indicar nomes de **tipo de relacionamento**; substantivos adicionais que descrevem entidades → nomes de **atributo**.
 - Escolher nomes de relacionamento binário que tornem o diagrama legível da **esquerda para direita** e de **cima para baixo** (exceção no livro: DEPENDEM_DE, lido de baixo para cima — poderia ser renomeado POSSUI_DEPENDENTES para inverter a leitura). Isso ilustra que um relacionamento binário pode ser descrito a partir de **qualquer um** dos dois tipos de entidade participantes.
 
-**Escolhas de projeto (Seção 3.7.3)**
+**Escolhas de projeto **
 - Processo de projeto de esquema é **iterativo**: projeto inicial → refinamentos sucessivos. Refinamentos típicos:
   1. Atributo → relacionamento: quando se percebe que o atributo é uma **referência** a outro tipo de entidade (comum quando um par de atributos são inversos um do outro). Ao substituir, o atributo original deve ser **removido** (evitar redundância).
   2. Atributo repetido em vários tipos de entidade → **elevado/promovido** a tipo de entidade independente, relacionado aos demais. Ex.: `Departamento` repetido em ALUNO, PROFESSOR, DISCIPLINA → cria-se DEPARTAMENTO com `Nome_departamento`.
   3. Refinamento inverso: tipo de entidade com atributo isolado, relacionado a só **um** outro tipo → pode ser **rebaixado** a atributo desse outro tipo.
   4. Escolhas quanto ao **grau** de um relacionamento são discutidas na Seção 3.9; refinamentos de especialização/generalização ficam para o Capítulo 4.
 
-**Notações alternativas — notação (min, max) (Seção 3.7.4)**
+**Notações alternativas — notação (min, max) **
 - Substitui a notação de razão de cardinalidade (1:1, 1:N, M:N) + linha simples/dupla.
 - Associa um par de inteiros **(min, max)** a cada **participação** de um tipo de entidade `E` em um tipo de relacionamento `R`, com `0 ≤ min ≤ max` e `max ≥ 1`.
 - Significado: cada entidade `e` de `E` participa de **pelo menos `min`** e **no máximo `max`** instâncias de relacionamento em `R`, a qualquer momento.
@@ -184,7 +184,7 @@ Depois de identificar os "atributos disfarçados", eles viram os 6 tipos de rela
   - TRABALHA_EM: FUNCIONARIO (1,N) papel *Trabalhador* — PROJETO (1,N) papel *Projeto*.
   - DEPENDEM_DE: FUNCIONARIO (0,N) papel *Funcionario* — DEPENDENTE (1,1) papel *Dependente*.
 
-### Diagramas de classe UML (Seção 3.8)
+### Diagramas de classe UML
 - UML é bastante usada no projeto de software, com muitos tipos de diagrama; os **diagramas de classe** são uma notação alternativa aos diagramas ER.
 - Correspondência de termos: **tipo de entidade (ER) ↔ classe (UML)**; **entidade (ER) ↔ objeto (UML)**.
 - Uma **classe** é exibida como caixa com 3 seções: **nome da classe** (topo), **atributos** (meio), **operações** (embaixo — aplicáveis aos objetos individuais; **não** existem em diagramas ER).
@@ -201,7 +201,7 @@ Depois de identificar os "atributos disfarçados", eles viram os 6 tipos de rela
 - Nomes de associação são **opcionais** em UML.
 - **Entidades fracas** em UML são modeladas com **associação (ou agregação) qualificada**: representa tanto o relacionamento de identificação quanto a chave parcial, numa caixa ligada à classe proprietária; a chave parcial é chamada **discriminador** em UML.
 
-### Relacionamentos de grau maior que dois (Seção 3.9)
+### Relacionamentos de grau maior que dois 
 **Escolhendo entre binário e ternário/grau maior (3.9.1)**
 - Um relacionamento de grau `n` tem `n` arestas no diagrama ER, uma para cada tipo de entidade participante.
 - Um relacionamento **ternário genuíno** (ex.: FORNECE entre FORNECEDOR, PROJETO, PEÇA) representa informação **diferente** de três relacionamentos binários equivalentes (ex.: PODE_FORNECER, USA, FORNECE-binário) — a **existência** das três instâncias binárias **não implica** a existência da instância ternária correspondente, porque o **significado é diferente**.
@@ -210,12 +210,12 @@ Depois de identificar os "atributos disfarçados", eles viram os 6 tipos de rela
 - Se um dos binários (ex.: PODE_LECIONAR) for **1:1**, o ternário correspondente pode se tornar **redundante** e ser **deduzido/omitido** a partir dos três binários.
 - Uma entidade fraca pode ter um relacionamento de identificação **ternário (ou n-ário)**, com **vários** tipos de entidade proprietários simultaneamente (ex.: ENTREVISTA, fraca, com proprietários CANDIDATO e EMPRESA e chave parcial composta `Dep_data` = `Departamento`+`Data`).
 
-**Restrições sobre relacionamentos ternários/grau maior (3.9.2)**
+**Restrições sobre relacionamentos ternários/grau maior**
 - Existem **duas notações** para restrições estruturais em relacionamentos n-ários, e elas especificam restrições **diferentes** — devem ser usadas **ambas** se quisermos determinar totalmente as restrições.
 - **1ª notação** (baseada em razão de cardinalidade: `1`, `M`, `N` em cada arco): se, para uma combinação de dois participantes, só existir **um** valor do terceiro, coloca-se `1` na participação deste e `M,N` nas dos outros dois — isso especifica que essa combinação forma uma **chave** do conjunto de relacionamentos. Participações marcadas com `1` **não** precisam entrar na chave. Se todas as participações forem `M`/`N`, a chave é a combinação de **todos** os participantes.
 - **2ª notação** (baseada em `(min,max)`): especifica que cada entidade participa de pelo menos `min` e no máximo `max` instâncias — **não** determina a chave de um relacionamento n-ário (`n>2`), mas **pode** determinar chaves em relacionamentos **binários**. É um tipo diferente de restrição (sobre a *quantidade* de participações de cada entidade, não sobre *quais combinações* são exclusivas).
 
-### Outro exemplo: banco de dados UNIVERSIDADE (Seção 3.10)
+### Outro exemplo: banco de dados UNIVERSIDADE 
 - Tipos de entidade e principais atributos: **FACULDADE** (`Nome_faculdade`, `Sala_faculdade`, `Telefone_faculdade` + reitor); **DEPARTAMENTO** (`Nome_departamento`, `Cod_departamento`, `Sala_departamento`, `Telefone_departamento` + diretor + `Data_inicio`); **DISCIPLINA** (`Nome_disciplina`, `Cod_disciplina`, `Nivel`, `Creditos`, `Descricao`); **PROFESSOR** (`Cod_professor`, `Nome_professor`, `Sala_professor`, `Telefone_professor`, `Pontuacao`); **ALUNO** (`Nome_aluno` composto, `Matricula`, `Endereco`, `Telefone_aluno`, `Curso`, `Data_nascimento`); **TURMA** (`Cod_turma`, `Numero_turma`, `Periodo`, `Ano`, `Sala_de_aula` [`Predio`+`Numero_sala`], `Horario_semanal`).
 - Relacionamentos principais: **ADMINISTRA** (Faculdade–Departamento), **TEM_REITOR** (Faculdade–Professor), **TEM_DIRETOR**/**EMPREGA** (Departamento–Professor), **DISPONIBILIZA** (Departamento–Disciplina), **TEM** (Departamento–Aluno), **LECIONA** (Professor–Turma), **CURSA** (Aluno–Turma, atributo `Nota`, participação de Aluno (0,N) e Turma **(5,N)** — turma precisa ter no mínimo 5 alunos), **OFERECIDA** (Disciplina–Turma).
 - `Cod_turma` é exclusivo para **todas** as turmas já oferecidas (não só de um semestre). Mas o minimundo exige outras combinações de atributos **exclusivas** para cada TURMA além da chave:
@@ -223,7 +223,7 @@ Depois de identificar os "atributos disfarçados", eles viram os 6 tipos de rela
   2. `(Periodo, Ano, Sala_aula, Horario_semanal)` — uma sala não pode ser usada por duas turmas no mesmo horário.
   3. `[Periodo, Ano, Horario_semanal, Cod_professor]` — um professor não pode lecionar duas turmas no mesmo horário (salvo se for uma turma combinada).
 
-### Resumo do capítulo (Seção 3.11) — lista de checagem final
+### Resumo do capítulo— lista de checagem final
 Confira se você sabe explicar cada um destes itens de cabeça:
 - Papel de um modelo de dados de alto nível no projeto de BD.
 - Entidades e atributos; valores NULL; atributos simples/atômicos, compostos e multivalorados (podem se aninhar em atributos complexos); atributos armazenados vs. derivados.

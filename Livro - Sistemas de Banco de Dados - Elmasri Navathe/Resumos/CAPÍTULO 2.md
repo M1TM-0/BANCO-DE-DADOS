@@ -1,6 +1,6 @@
 # Capítulo 2 — Conceitos e Arquitetura do Sistema de Banco de Dados
 
-### Modelo de dados, esquema e estado (Seção 2.1)
+### Modelo de dados, esquema e estado
 - **Abstração de dados**: supressão de detalhes de organização/armazenamento, destacando só o que é essencial para o usuário conhecer.
 - **Modelo de dados**: coleção de conceitos usados para descrever a **estrutura** de um banco de dados (tipos, relacionamentos, restrições) **+** um conjunto de **operações básicas** para especificar recuperações e atualizações. Também pode incluir o **aspecto dinâmico/comportamento** (operações definidas pelo usuário, ex.: `CALCULA_MEDIA`).
 - **3 categorias de modelos de dados**:
@@ -14,7 +14,7 @@
   - **Estado vazio** → só esquema, sem dados. **Estado inicial** → quando o BD é populado/carregado. **Estado válido** → satisfaz a estrutura e restrições do esquema.
   - Esquema no catálogo = **metadados**; esquema também é chamado de **intenção**; estado do BD também é chamado de **extensão**.
 
-### Arquitetura de três esquemas e independência de dados (Seção 2.2)
+### Arquitetura de três esquemas e independência de dados
 - Objetivo: separar as aplicações do usuário do banco de dados físico.
 1. **Esquema interno**: descreve a estrutura de **armazenamento físico** (usa modelo de dados físico).
 2. **Esquema conceitual**: descreve a estrutura do **BD inteiro** para toda a comunidade de usuários; oculta detalhes físicos; foco em entidades, tipos de dados, relacionamentos, operações, restrições. Normalmente descrito com um modelo de dados representativo.
@@ -26,7 +26,7 @@
 - A **independência lógica é mais difícil de alcançar** porque programas de aplicação costumam depender bastante da estrutura lógica dos dados que acessam; alterar essa estrutura sem quebrar os programas é um requisito muito mais rígido do que só reorganizar o armazenamento físico.
 - Desvantagem da arquitetura de três esquemas: os mapeamentos geram **sobrecarga em tempo de execução** → baixa eficiência → por isso poucos SGBDs a implementam por completo.
 
-### Linguagens do SGBD (Seção 2.3.1)
+### Linguagens do SGBD 
 - **DDL (Data Definition Language)**: usada pelo DBA/projetistas para definir o **esquema conceitual** (e, em sistemas com separação clara, também o interno).
 - **SDL (Storage Definition Language)**: especifica o **esquema interno** — na maioria dos SGBDs relacionais não existe uma linguagem separada para isso; é feito por funções/parâmetros de armazenamento.
 - **VDL (View Definition Language)**: especifica as **visões (esquemas externos)** e seus mapeamentos ao esquema conceitual — na prática, a própria DDL costuma cumprir esse papel também (ex.: SQL).
@@ -37,7 +37,7 @@
 - Quando a DML de alto nível é usada de forma interativa, é chamada de **linguagem de consulta**.
 - Linguagem em que a DML é embutida = **linguagem hospedeira**; a DML embutida nela = **sublinguagem de dados**.
 
-### Interfaces de SGBD (Seção 2.3.2)
+### Interfaces de SGBD 
 - **Baseadas em menu** (Web/navegação): lista de opções, sem precisar decorar sintaxe — comuns para usuários casuais.
 - **Baseadas em formulário**: um formulário por tipo de consulta — muito usadas por **usuários paramétricos** (transações programadas).
 - **Gráficas (GUI)**: esquema apresentado como diagrama, manipulado com mouse.
@@ -46,7 +46,7 @@
 - **Para usuários paramétricos**: pequeno conjunto de comandos abreviados/teclas de função.
 - **Para o DBA**: comandos privilegiados (criar contas, definir parâmetros, conceder autorização, alterar esquema, reorganizar armazenamento).
 
-### Ambiente e componentes do SGBD (Seção 2.4)
+### Ambiente e componentes do SGBD 
 - **Compilador DDL**: processa definições de esquema → armazena metadados no **catálogo**.
 - **Compilador de consulta** + **otimizador de consulta**: analisam/validam a sintaxe e reorganizam a consulta (eliminando redundâncias, escolhendo algoritmos e índices) antes de executar.
 - **Pré-compilador**: extrai comandos DML de um programa de aplicação, que vão para o **compilador DML**; o restante do programa vai para o compilador da linguagem hospedeira — juntos formam a **transação programada**.
@@ -60,14 +60,14 @@
 - **Outros softwares com que o SGBD interage**: **sistema operacional** (I/O em disco), **compiladores das linguagens hospedeiras**, e **software de comunicações** (para acesso remoto via rede — sistema **DB/DC** quando integrado).
 - **Ferramentas CASE**, **dicionário/repositório de dados** (info de catálogo + padrões de uso + documentação) e **ambientes de desenvolvimento de aplicação** (ex.: PowerBuilder) também fazem parte do ambiente do SGBD.
 
-### Arquiteturas centralizadas e cliente/servidor (Seção 2.5)
+### Arquiteturas centralizadas e cliente/servidor 
 - **Centralizada**: todo o processamento (BD, SGBD, aplicações, interface) roda em uma única máquina; terminais antigos só exibiam informação.
 - **Cliente/servidor básica**: **servidor** = hardware+software que presta serviço às máquinas **cliente** (arquivo, impressão, BD, Web, e-mail); cliente oferece interface + processamento local.
 - **Duas camadas**: cliente cuida da interface/aplicação; servidor cuida do processamento de dados (ex.: SQL). Ponto de divisão lógico é a própria SQL. Padrões **ODBC** e **JDBC** permitem que o cliente se conecte a diferentes SGBDs por uma API padrão. Vantagens: simplicidade e compatibilidade com sistemas legados.
 - **Três camadas**: acrescenta uma **camada intermediária** (servidor de aplicação/servidor Web) entre cliente e servidor de BD — trata regras de negócio, pode reforçar segurança (verifica credenciais antes de acessar o BD), e formata resultados para a interface do cliente. Muito usada em **aplicações Web**.
 - **n camadas (n > 3)**: divide a camada de lógica de negócios em **componentes ainda mais detalhados**, cada um podendo rodar em plataforma própria e ser tratado de forma independente — usada por sistemas **ERP/CRM** com uma **camada de middleware** que conecta vários bancos de dados de back-end.
 
-### Classificação dos SGBDs (Seção 2.6)
+### Classificação dos SGBDs 
 Critérios principais:
 1. **Modelo de dados**: relacional (dominante), objeto, objeto-relacional, XML nativo, e os legados hierárquico e de rede.
 2. **Número de usuários**: monousuário vs. multiusuário.
