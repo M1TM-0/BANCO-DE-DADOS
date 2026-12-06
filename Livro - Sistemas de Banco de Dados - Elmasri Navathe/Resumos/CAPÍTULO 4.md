@@ -113,7 +113,7 @@
 - **Categoria T**: classe que é subconjunto da **união** de `n` superclasses `D₁, D₂, ..., Dₙ`, `n > 1`: `T ⊆ (D₁ ∪ D₂ ... ∪ Dₙ)`. Um predicado `pᵢ` sobre os atributos de `Dᵢ` pode especificar os membros de cada `Dᵢ` que são membros de T: `T = (D₁[p₁] ∪ D₂[p₂] ... ∪ Dₙ[pₙ])`.
 - A definição de **tipo de relacionamento** do Capítulo 3 é estendida: qualquer **classe** — não apenas um tipo de entidade — pode participar de um relacionamento (substituindo "tipo de entidade" por "classe"). A notação gráfica EER é coerente com a ER porque todas as classes são representadas por retângulos.
 
-### 4.6 Notação UML para especialização e generalização (continuação da Seção 3.8)
+### 4.6 Notação UML para especialização e generalização
 - Notação básica (Figura 4.10): subclasses conectadas por **linhas verticais** a uma **linha horizontal**, que tem um **triângulo** conectando-a por outra linha vertical até a superclasse.
 - **Triângulo preto** = especialização/generalização com restrição **disjunta**. **Triângulo contornado (vazado)** = restrição de **sobreposição**.
 - A superclasse-raiz é chamada **classe base**; as subclasses (nós-folha) são chamadas **classes de folha**.
